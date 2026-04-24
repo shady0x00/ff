@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Admin Panel{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h1>Admin Panel</h1>
+        <p>Manage users, requests, and system data</p>
+    </div>
+
+    <!-- Tabs -->
+    <div class="admin-tabs">
+        <button class="active" data-tab="stats" onclick="switchAdminTab('stats')">Overview</button>
+        <button data-tab="users" onclick="switchAdminTab('users')">Users</button>
+        <button data-tab="requests" onclick="switchAdminTab('requests')">Requests</button>
+    </div>
+
+    <!-- Stats Tab -->
+    <div class="tab-content active" id="tab-stats">
+        <div id="admin-stats-content">
+            <div class="loading-overlay"><div class="spinner"></div><span>Loading stats...</span></div>
+        </div>
+    </div>
+
+    <!-- Users Tab -->
+    <div class="tab-content" id="tab-users">
+        <div id="admin-users-table">
+            <div class="loading-overlay"><div class="spinner"></div><span>Loading users...</span></div>
+        </div>
+    </div>
+
+    <!-- Requests Tab -->
+    <div class="tab-content" id="tab-requests" style="padding-bottom: 60px;">
+        <div id="admin-requests-table">
+            <div class="loading-overlay"><div class="spinner"></div><span>Loading requests...</span></div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', () => loadAdminStats());
+</script>
+{% endblock %}

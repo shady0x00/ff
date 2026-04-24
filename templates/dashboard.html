@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h1>Dashboard</h1>
+        <p>Welcome back, {{ current_user.full_name or current_user.username }}!</p>
+    </div>
+
+    <!-- Notifications for matching requests -->
+    {% if matching_requests %}
+    <div class="notification-card">
+        <h3>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+            {{ matching_requests|length }} blood request{{ 's' if matching_requests|length > 1 else '' }} matching your blood type!
+        </h3>
+        <p>There are active requests that need your blood type ({{ current_user.blood_type }}). <a href="{{ url_for('blood_requests') }}" style="color: var(--red); font-weight: 600;">View requests &rarr;</a></p>
+    </div>
+    {% endif %}
+
+    <div class="dashboard-grid">
+        <!-- Profile Card -->
+        <div class="card">
+            <div class="card-header">
+                <h3>My Profile</h3>
+                <a href="{{ url_for('profile') }}" class="btn btn-outline btn-sm">Edit</a>
+            </div>
+            <div class="card-body">
+                {% if current_user.profile_complete %}
+                <div class="profile-summary">
+                    <div class="blood-type-badge">{{ current_user.blood_type }}</div>
+                    <div class="profile-info">
+                        <h3>{{ current_user.full_name }}</h3>
+                        <p>{{ current_user.location }} &bull; Age {{ current_user.age or '—' }}</p>
+                        <span id="availability-status" class="availability-badge {{ 'available' if current_user.is_available else 'unavailable' }}">
+                            <span class="dot"></span> {{ 'Available' if current_user.is_available else 'Unavailable' }}
+                        </span>
+                    </div>
+                </div>
+                {% else %}
+                <div class="empty-state" style="padding: 24px;">
+                    <h3>Complete your profile</h3>
+                    <p>Add your blood type and details to start donating</p>
+                    <a href="{{ url_for('profile') }}" class="btn btn-primary btn-sm mt-2">Complete Profile</a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="card">
+            <div class="card-header">
+                <h3>Quick Actions</h3>
+            </div>
+            <div class="card-body" style="display: flex; flex-direction: column; gap: 12px;">
+                {% if current_user.profile_complete %}
+                <button onclick="toggleAvailability()" class="btn btn-outline" style="width: 100%;">
+                    Toggle Availability
+                </button>
+                {% endif %}
+                <a href="{{ url_for('blood_requests') }}" class="btn btn-primary" style="width: 100%;">
+                    View Blood Requests
+                </a>
+                <a href="{{ url_for('donors') }}" class="btn btn-ghost" style="width: 100%;">
+                    Browse Donors
+                </a>
+            </div>
+        </div>
+
+        <!-- Donation History -->
+        <div class="card full-width">
+            <div class="card-header">
+                <h3>Donation History</h3>
+                <span style="color: var(--gray-500); font-size: 0.9rem;">{{ donations|length }} donation{{ 's' if donations|length != 1 else '' }}</span>
+            </div>
+            <div class="card-body">
+                {% if donations %}
+                    {% for d in donations %}
+                    <div class="history-item">
+                        <div class="history-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                            </svg>
+                        </div>
+                        <div class="history-details">
+                            <div class="history-title">Donated {{ d.units }} unit{{ 's' if d.units != 1 else '' }} of {{ d.blood_type }}</div>
+                            <div class="history-date">{{ d.hospital or 'Unknown hospital' }} &bull; {{ d.date.strftime('%B %d, %Y') if d.date else '—' }}</div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                <div class="empty-state" style="padding: 24px;">
+                    <h3>No donations yet</h3>
+                    <p>Your donation history will appear here</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

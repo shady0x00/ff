@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Donors{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h1>Donor Directory</h1>
+        <p>Find blood donors by type and location</p>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters-bar">
+        <select id="filter-blood-type" class="form-control" onchange="loadDonors()">
+            <option value="">All Blood Types</option>
+            {% for bt in blood_types %}
+            <option value="{{ bt }}">{{ bt }}</option>
+            {% endfor %}
+        </select>
+        <input type="text" id="filter-location" class="form-control" placeholder="Search by location..." oninput="loadDonors()">
+        <button class="btn btn-ghost btn-sm" onclick="document.getElementById('filter-blood-type').value='';document.getElementById('filter-location').value='';loadDonors();">Clear</button>
+    </div>
+
+    <!-- Donors Grid -->
+    <div id="donors-grid" class="cards-grid">
+        <div class="loading-overlay"><div class="spinner"></div><span>Loading donors...</span></div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', loadDonors);
+</script>
+{% endblock %}

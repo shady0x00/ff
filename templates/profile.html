@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Edit Profile{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 640px; padding-top: 40px; padding-bottom: 60px;">
+    <div class="card">
+        <div class="card-header">
+            <h3>Edit Profile</h3>
+        </div>
+        <div class="card-body">
+            <form method="POST" action="{{ url_for('profile') }}">
+                <div class="form-group">
+                    <label for="full_name">Full Name</label>
+                    <input type="text" id="full_name" name="full_name" class="form-control"
+                           value="{{ current_user.full_name or '' }}" placeholder="Your full name" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="age">Age</label>
+                        <input type="number" id="age" name="age" class="form-control"
+                               value="{{ current_user.age or '' }}" placeholder="Your age" min="18" max="65">
+                    </div>
+                    <div class="form-group">
+                        <label for="blood_type">Blood Type</label>
+                        <select id="blood_type" name="blood_type" class="form-control" required>
+                            <option value="">Select blood type</option>
+                            {% for bt in blood_types %}
+                            <option value="{{ bt }}" {% if current_user.blood_type == bt %}selected{% endif %}>{{ bt }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="location">Location / City</label>
+                    <input type="text" id="location" name="location" class="form-control"
+                           value="{{ current_user.location or '' }}" placeholder="e.g. Cairo, Egypt" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" class="form-control"
+                           value="{{ current_user.phone or '' }}" placeholder="+20 1XX XXX XXXX">
+                </div>
+
+                <div class="form-group">
+                    <div class="form-check">
+                        <input type="checkbox" id="is_available" name="is_available"
+                               {% if current_user.is_available %}checked{% endif %}>
+                        <label for="is_available" style="margin-bottom: 0;">Available for donation</label>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 12px; margin-top: 8px;">
+                    <button type="submit" class="btn btn-primary" style="flex: 1;">Save Profile</button>
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-ghost" style="flex: 1;">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="container">
+        <svg class="hero-pulse" viewBox="0 0 24 24" fill="rgba(255,255,255,0.9)" stroke="none">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+        <h1>Donate Blood, Save Lives</h1>
+        <p>Connect with donors and recipients in your area. Every drop counts — be the reason someone gets a second chance at life.</p>
+        <div class="hero-actions">
+            {% if current_user.is_authenticated %}
+                <a href="{{ url_for('blood_requests') }}" class="btn btn-secondary">View Requests</a>
+                <a href="{{ url_for('donors') }}" class="btn btn-outline" style="border-color: rgba(255,255,255,0.5); color: #fff;">Find Donors</a>
+            {% else %}
+                <a href="{{ url_for('register') }}" class="btn btn-secondary">Become a Donor</a>
+                <a href="{{ url_for('login') }}" class="btn btn-outline" style="border-color: rgba(255,255,255,0.5); color: #fff;">Login</a>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<!-- Stats -->
+{% if current_user.is_authenticated %}
+<section class="container">
+    <div class="stats-bar">
+        <div class="stat-card">
+            <span class="stat-number">{{ stats.total_donors }}</span>
+            <span class="stat-label">Registered Donors</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-number">{{ stats.available_donors }}</span>
+            <span class="stat-label">Available Now</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-number">{{ stats.active_requests }}</span>
+            <span class="stat-label">Active Requests</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-number">{{ stats.total_donations }}</span>
+            <span class="stat-label">Donations Made</span>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Features Section -->
+<section class="features-section">
+    <div class="container">
+        <h2>How LifeFlow Works</h2>
+        <p class="section-subtitle">A simple, life-saving process from start to finish</p>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                        <circle cx="9" cy="7" r="4"/>
+                        <line x1="19" y1="8" x2="19" y2="14"/>
+                        <line x1="22" y1="11" x2="16" y2="11"/>
+                    </svg>
+                </div>
+                <h3>Register as a Donor</h3>
+                <p>Create your profile with blood type, location, and contact info. It takes less than a minute.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"/>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                    </svg>
+                </div>
+                <h3>Find Matching Donors</h3>
+                <p>Our smart matching system connects blood requests with compatible donors nearby.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                </div>
+                <h3>Save Lives</h3>
+                <p>Donate blood and track your contribution history. Every donation can save up to three lives.</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
